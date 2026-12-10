@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Dosely</title><link rel="icon" href="../icon.png"><style>
+:root{--ink:#14102E;--ink2:#4B4770;--line:#E6E3F5;--v:#6C5CE7;--bg:#FAF9FF}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(125deg,#8A7BF7,#5544DA 55%,#0B9E88);color:#fff}
+.bar{max-width:820px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:14px}
+.bar img{width:44px;height:44px;border-radius:12px}.bar a{color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+nav{margin-left:auto;display:flex;gap:18px}nav a{font-size:15px!important;font-weight:600!important;opacity:.9}
+main{max-width:820px;margin:0 auto;padding:36px 24px 64px}
+h1{font-size:36px;line-height:1.15;margin:0 0 8px}h2{font-size:22px;margin:36px 0 8px}
+a{color:var(--v)}em{color:var(--ink2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#F1EFFC}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:18px 0}
+.card h2{margin-top:0}.card>*:first-child{margin-top:0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:14px;text-align:center;padding:24px}
+</style></head><body>
+<header><div class="bar"><img src="../icon.png" alt=""><a href="../">Dosely</a>
+<nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../delete-account/">Delete account</a></nav></div></header>
+<main><h1>Privacy Policy</h1>
+<p><em>Last updated: 8 December 2026</em></p>
+<p>Dosely ("we", "the app") helps you and your family take medicines on time. This policy explains what data the app handles, why, and the choices you have. It is written to meet India's Digital Personal Data Protection Act, 2023 (DPDP Act) and Google Play's User Data policy.</p>
+<h2>1. Who is responsible</h2>
+<p>Data Fiduciary: <strong>Tarun Meharda, trading as Meharda Labs, India.</strong>
+Grievance Officer: <strong>Tarun Meharda, <a href="mailto:tarunmehrda@gmail.com">tarunmehrda@gmail.com</a>.</strong> We reply within 7 days and resolve within 30 days.</p>
+<h2>2. What stays on your phone (not sent to us)</h2>
+<ul>
+<li>Medicines, schedules, dose history, vitals, journal entries, doctors, appointments and Medical ID. These are stored only on your device unless you turn on backup (section 3).</li>
+<li>Medicine-strip photos are read <strong>on the device</strong> (Google ML Kit, on-device model) and are not uploaded.</li>
+<li>Handwritten prescriptions: if you are signed in, the prescription photo is sent over an encrypted connection to our server, which asks an AI model hosted by NVIDIA to read it. The text comes back to your phone and <strong>the photo is not stored</strong> by Dosely. If you are not signed in or are offline, the prescription is read on the device instead.</li>
+<li>Dose-proof photos stay on your phone.</li>
+</ul>
+<h2>3. What is sent to our servers, and only if you choose</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>When</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone number</td>
+<td>You sign in</td>
+<td>To create your account (one-time password via SMS)</td>
+</tr>
+<tr>
+<td>Email address and name from Google</td>
+<td>You choose "Continue with Google"</td>
+<td>To create your account</td>
+</tr>
+<tr>
+<td>Encrypted backup of your app data</td>
+<td>Backup is on</td>
+<td>To restore on a new phone</td>
+</tr>
+<tr>
+<td>Upcoming dose times and medicine names, statuses</td>
+<td>You add a family guardian</td>
+<td>So our server can alert your guardian if a dose is missed while your phone is off</td>
+</tr>
+<tr>
+<td>Guardian names and phone numbers</td>
+<td>You add a guardian</td>
+<td>To send them WhatsApp/SMS/voice alerts that <strong>you</strong> asked for</td>
+</tr>
+<tr>
+<td>A prescription photo</td>
+<td>When you scan a prescription while signed in</td>
+<td>Read once by an AI model on NVIDIA's API to turn handwriting into text, then discarded. Dosely does not store it. We keep only a count of reads (time, model, success) for 90 days to enforce daily limits</td>
+</tr>
+<tr>
+<td>A medicine-strip photo</td>
+<td>Only if on-device reading fails <strong>and</strong> you are signed in</td>
+<td>Read once by Google Cloud Vision, then discarded. It is not stored</td>
+</tr>
+<tr>
+<td>SOS details (name, blood group, allergies, medicine list)</td>
+<td>You press SOS</td>
+<td>Sent to your guardians</td>
+</tr>
+<tr>
+<td>Anonymous usage counts (a random install ID, app version, language, and events such as "app opened" or "dose marked taken", with no medicine names or health data)</td>
+<td>Only if you turn on Settings → Privacy &amp; security → Share anonymous usage stats (off by default)</td>
+<td>To see whether people keep using the app and to fix drop-offs. Turning it off, or deleting all data, forgets the install ID</td>
+</tr>
+</tbody>
+</table>
+<p>Data is encrypted in transit (TLS) and at rest. Servers: Supabase (hosted on Amazon Web Services).</p>
+<h2>4. Service providers</h2>
+<p>Supabase (database and authentication), Twilio / Gupshup / Exotel / MSG91 (WhatsApp, SMS and voice alerts to your guardians), Google Cloud Vision (optional OCR fallback), NVIDIA (AI reading of handwritten prescriptions), Google Firebase Cloud Messaging (push). They process data only to provide these services.</p>
+<p>Voice input uses your phone's speech-recognition service (on Android usually Google). Audio is handled by that service under its own privacy terms. Dosely does not store recordings.</p>
+<h2>5. What we never do</h2>
+<ul>
+<li>No advertising, no ad SDKs, no selling or sharing of health data for marketing.</li>
+<li>No use of health data to train AI models.</li>
+<li>No access to your contacts, location in the background, or other apps' data.</li>
+</ul>
+<h2>6. Your rights (DPDP Act)</h2>
+<ul>
+<li><strong>Access and export:</strong> Profile → Export all my data (JSON).</li>
+<li><strong>Correction:</strong> edit any entry in the app.</li>
+<li><strong>Erasure:</strong> Profile → Delete all data. This deletes local data and, if signed in, your account and all server data immediately.</li>
+<li><strong>Withdraw consent:</strong> turn off backup or remove guardians at any time.</li>
+<li><strong>Nominate:</strong> you may nominate a person to exercise these rights on your behalf by writing to the Grievance Officer.</li>
+<li>You may complain to the Data Protection Board of India.</li>
+</ul>
+<h2>7. Children</h2>
+<p>Dosely is for adults. A parent or guardian may add a child's medicines to their own account. We do not knowingly create accounts for people under 18.</p>
+<h2>8. Retention</h2>
+<p>Server-side dose rows are deleted 8 days after their time. Backups and alert logs are kept until you delete your account. Alert logs (who was messaged and when) are kept for up to 180 days for safety and audit.</p>
+<h2>9. Medical disclaimer</h2>
+<p>Dosely is a reminder and tracking tool. Safety checks and medicine explanations are general information, not medical advice. Always follow your doctor or pharmacist.</p>
+<h2>10. Changes</h2>
+<p>We will notify you in the app before any material change.</p>
+<h2>11. Contact</h2>
+<p>Questions or requests: <a href="mailto:tarunmehrda@gmail.com">tarunmehrda@gmail.com</a>. To delete your account, see <a href="../delete-account/">Delete your account</a>.</p></main><footer>Dosely: Pill Reminder &amp; Alarm · Meharda Labs · <a href="mailto:tarunmehrda@gmail.com">tarunmehrda@gmail.com</a></footer></body></html>
