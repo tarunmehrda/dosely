@@ -31,10 +31,11 @@ pages = {
  'privacy': ('Privacy Policy', pathlib.Path('privacy.md').read_text(encoding='utf-8')),
  'terms': ('Terms of Use', pathlib.Path('terms.md').read_text(encoding='utf-8')),
  'delete-account': ('Delete your account and data', pathlib.Path('delete-account.md').read_text(encoding='utf-8')),
+ 'yaad/privacy': ('Yaad Privacy Policy', pathlib.Path('yaad-privacy.md').read_text(encoding='utf-8')),
 }
 for slug, (title, src) in pages.items():
     d = root / 'docs' / slug; d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(page(title, md(src), 1), encoding='utf-8')
+    (d / 'index.html').write_text(page(title, md(src), slug.count('/') + 1), encoding='utf-8')
 (root/'docs'/'index.html').write_text(page('Medicine reminders for the whole family', md(pathlib.Path('home.md').read_text(encoding='utf-8')), 0), encoding='utf-8')
 (root/'docs'/'.nojekyll').write_text('')
 print('built')
