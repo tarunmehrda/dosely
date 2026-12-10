@@ -14,6 +14,8 @@ table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;backgro
 th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#F1EFFC}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:18px 0}
 .card h2{margin-top:0}.card>*:first-child{margin-top:0}
+.btn{display:inline-block;background:var(--v);color:#fff!important;text-decoration:none;padding:14px 26px;border-radius:14px;font-size:18px;margin:6px 0 10px}
+code{font-size:12px;word-break:break-all}
 footer{border-top:1px solid var(--line);color:var(--ink2);font-size:14px;text-align:center;padding:24px}
 """
 def page(title, body_html, depth):
@@ -21,10 +23,11 @@ def page(title, body_html, depth):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Dosely</title><link rel="icon" href="{up}icon.png"><style>{CSS}</style></head><body>
 <header><div class="bar"><img src="{up}icon.png" alt=""><a href="{up}">Dosely</a>
-<nav><a href="{up}privacy/">Privacy</a><a href="{up}terms/">Terms</a><a href="{up}delete-account/">Delete account</a></nav></div></header>
+<nav><a href="{up}download/">Download</a><a href="{up}privacy/">Privacy</a><a href="{up}terms/">Terms</a><a href="{up}delete-account/">Delete account</a></nav></div></header>
 <main>{body_html}</main><footer>Dosely: Pill Reminder &amp; Alarm · Meharda Labs · <a href="mailto:tarunmehrda@gmail.com">tarunmehrda@gmail.com</a></footer></body></html>"""
-def md(src): return markdown.markdown(src, extensions=['tables','md_in_html'])
+def md(src): return markdown.markdown(src, extensions=['tables','md_in_html','attr_list'])
 pages = {
+ 'download': ('Download for Android', pathlib.Path('download.md').read_text(encoding='utf-8')),
  'privacy': ('Privacy Policy', pathlib.Path('privacy.md').read_text(encoding='utf-8')),
  'terms': ('Terms of Use', pathlib.Path('terms.md').read_text(encoding='utf-8')),
  'delete-account': ('Delete your account and data', pathlib.Path('delete-account.md').read_text(encoding='utf-8')),
