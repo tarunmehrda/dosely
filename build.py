@@ -31,7 +31,6 @@ pages = {
  'privacy': ('Privacy Policy', pathlib.Path('privacy.md').read_text(encoding='utf-8')),
  'terms': ('Terms of Use', pathlib.Path('terms.md').read_text(encoding='utf-8')),
  'delete-account': ('Delete your account and data', pathlib.Path('delete-account.md').read_text(encoding='utf-8')),
- 'yaad/privacy': ('Yaad Privacy Policy', pathlib.Path('yaad-privacy.md').read_text(encoding='utf-8')),
 }
 for slug, (title, src) in pages.items():
     d = root / 'docs' / slug; d.mkdir(parents=True, exist_ok=True)
